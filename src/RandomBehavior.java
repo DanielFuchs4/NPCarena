@@ -10,9 +10,17 @@ public class RandomBehavior implements Behavior {
      - nic
 
      hint: zkus použít Random */
+    Random rand = new Random();
 
+    @Override
+    public void act(NPC self, ArrayList<NPC> all) {
+        int mode = rand.nextInt(1,4);
+    }
 
     // ✅ ZÁKLAD 4C: getName()
+    public String getName(){
+        return"Náhodné chování";
+    }
 
 
     // ⭐ BONUS 3: přidej 4. možnost (např. "silný útok")

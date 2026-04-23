@@ -12,6 +12,8 @@ public class Game {
          - různé chování
          - přidej do seznamu*/
 
+        NPC npc1 = new NPC("Rudolf",);
+
 
         int choice;
 
