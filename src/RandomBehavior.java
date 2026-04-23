@@ -9,6 +9,7 @@ public class RandomBehavior implements Behavior {
      - heal
      - nic
 
+
      hint: zkus použít Random */
     Random rand = new Random();
 
