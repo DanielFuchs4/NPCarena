@@ -15,7 +15,7 @@ public class NPC {
     public NPC(String name, Behavior behavior) {
         this.name = name;
         this.behavior = behavior;
-        hp = 50;
+        hp = 10;
     }
     /* ✅ ZÁKLAD 6:
      metoda performAction()
@@ -25,6 +25,29 @@ public class NPC {
         behavior.act(this,npcs);
     }
 
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public void setHp(int hp) {
+        this.hp = hp;
+    }
+
+    public void setBehavior(Behavior behavior) {
+        this.behavior = behavior;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public int getHp() {
+        return hp;
+    }
+
+    public Behavior getBehavior() {
+        return behavior;
+    }
     /* ⭐ BONUS 4:
      metoda isAlive()
      vrací true/false */

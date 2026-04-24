@@ -11,8 +11,17 @@ public class Game {
          vytvoř alespoň 3 NPC:
          - různé chování
          - přidej do seznamu*/
+        AggressiveBehavior aggressive = new AggressiveBehavior();
+        PassiveBehavior passive = new PassiveBehavior();
+        RandomBehavior random = new RandomBehavior();
 
-        NPC npc1 = new NPC("Rudolf",);
+        NPC npc1 = new NPC("Rudolf", aggressive);
+        NPC npc2 = new NPC("Roman", passive);
+        NPC npc3 = new NPC("Jarmil", random);
+
+        npcs.add(npc1);
+        npcs.add(npc2);
+        npcs.add(npc3);
 
 
         int choice;
@@ -21,6 +30,7 @@ public class Game {
         do {
             System.out.println("1 - další kolo");
 
+
             // ⭐ BONUS 5: odkomentuj
             // System.out.println("2 - vypiš NPC");
 
@@ -28,24 +38,41 @@ public class Game {
             //System.out.println("3 - změň chování NPC");
 
             System.out.println("4 - konec");
+            choice = sc.nextInt();
+            sc.nextLine();
 
             // TODO načti volbu (patří do ✅ ZÁKLAD 8)
 
 
-            if (choice == 1) {
-
                 /* ✅ ZÁKLAD 9:
                  každé NPC provede akci
                  hint: zkus použít for-each*/
-
-
-                // ⭐ BONUS 6:
-                // odstraň mrtvé NPC (hp <= 0)
-
-
-                // ⭐ BONUS 7:
-                // pokud zbyde 1 NPC → vypiš vítěze
+            if (choice == 1) {
+                if (npc1.getHp() > 0){
+                    npc1.performAction(npcs);
+                } else{
+                    System.out.println("NPC 1 zemřelo :(");
+                }
+                if (npc2.getHp() > 0){
+                    npc2.performAction(npcs);
+                } else {
+                    System.out.println("NPC 2 zemřelo :(");
+                }
+                if (npc3.getHp() > 0){
+                    npc3.performAction(npcs);
+                } else {
+                    System.out.println("NPC 3 zemřelo :(");
+                }
             }
+
+
+
+            // ⭐ BONUS 6:
+            // odstraň mrtvé NPC (hp <= 0)
+
+
+            // ⭐ BONUS 7:
+            // pokud zbyde 1 NPC → vypiš vítěze
 
             // ⭐ BONUS 5:
             if (choice == 2) {
@@ -58,6 +85,11 @@ public class Game {
                 // TODO změň behavior
             }
 
-        } while (/* TODO podmínka (patří do ✅ ZÁKLAD 8) */);
-    }
+
+        }while (choice != 4); {
+
+        }
+    //TODO podmínka(patří do ✅ ZÁKLAD 8) */)
 }
+}
+
